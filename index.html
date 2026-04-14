@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vision Sign – Real-Time AI Sign Language Translator. Breaking communication barriers between deaf/mute and hearing people using AI-powered Indian Sign Language detection.">
+    <meta name="keywords" content="sign language, ISL, Indian Sign Language, AI translator, deaf, accessibility, MediaPipe">
+    <meta name="author" content="Vision Sign">
+    <title>Vision Sign – AI Sign Language Translator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>">
+</head>
+<body>
+
+    <!-- ============================================================
+         Ambient Background
+         ============================================================ -->
+    <div class="ambient-bg">
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+    </div>
+
+    <!-- ============================================================
+         Loading Screen
+         ============================================================ -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="nav-logo-icon" style="width:60px;height:60px;font-size:1.8rem;">🤟</div>
+        <div class="spinner"></div>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Loading Vision Sign...</p>
+    </div>
+
+    <!-- ============================================================
+         Toast Container
+         ============================================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================================
+         Navigation
+         ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="navigateTo('home')">
+                <div class="nav-logo-icon">🤟</div>
+                <span>Vision<span class="text-gradient"> Sign</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="home" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#" data-page="about" onclick="navigateTo('about')">About</a></li>
+                <li><a href="#" data-page="translator" onclick="navigateTo('translator')">Live Translator</a></li>
+                <li><a href="#" data-page="sign-to-text" onclick="navigateTo('sign-to-text')">Sign → Text</a></li>
+                <li><a href="#" data-page="text-to-sign" onclick="navigateTo('text-to-sign')">Text → Sign</a></li>
+                <li><a href="#" data-page="pricing" onclick="navigateTo('pricing')">Pricing</a></li>
+                <li><a href="#" data-page="contact" onclick="navigateTo('contact')">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+                <div id="navAuth">
+                    <a href="#" class="btn btn-primary btn-sm" onclick="navigateTo('login')">Sign In</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         PAGE: HOME
+         ============================================================ -->
+    <div class="page active" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse"></span>
+                    AI-Powered Sign Language Translation
+                </div>
+                <h1>Breaking Barriers with <span class="gradient-text">AI Sign Language</span> Translation</h1>
+                <p class="hero-subtitle">
+                    Empowering millions of deaf and hearing-impaired individuals with real-time 
+                    Indian Sign Language detection, translation, and communication tools.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="navigateTo('translator')">
+                        🎥 Start Translating
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="navigateTo('about')">
+                        Learn More →
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">26+</div>
+                        <div class="hero-stat-label">ISL Alphabets</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">20+</div>
+                        <div class="hero-stat-label">Common Words</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">95%</div>
+                        <div class="hero-stat-label">AI Accuracy</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">< 50ms</div>
+                        <div class="hero-stat-label">Latency</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-label">Features</span>
+                    <h2 class="section-title">Everything You Need for <span class="text-gradient">Seamless Communication</span></h2>
+                    <p class="section-subtitle">Our AI platform provides comprehensive tools for bridging the communication gap between deaf and hearing communities.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="card feature-card animate-on-scroll">
+                        <div class="feature-icon">🖐️</div>
+                        <h3>Real-Time Sign Detection</h3>
+                        <p>Using MediaPipe's 21 hand landmarks, our AI instantly recognizes ISL gestures from your webcam with high accuracy.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll">
+                        <div class="feature-icon">💬</div>
+                        <h3>Two-Way Translation</h3>
+                        <p>Convert sign language to text/speech and text/speech back to animated sign language for complete communication.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll">
+                        <div class="feature-icon">🧠</div>
+                        <h3>AI-Powered Accuracy</h3>
+                        <p>Advanced machine learning models continuously improve recognition accuracy with confidence scoring for every prediction.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll">
+                        <div class="feature-icon">🔊</div>
+                        <h3>Speech Synthesis</h3>
+                        <p>Convert detected signs into natural-sounding speech using the Web Speech API for instant verbal communication.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll">
+                        <div class="feature-icon">🤖</div>
+                        <h3>3D Sign Avatar</h3>
+                        <p>Interactive 3D hand model demonstrates sign language gestures for the text-to-sign translation feature.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll">
+                        <div class="feature-icon">📊</div>
+                        <h3>Smart Dashboard</h3>
+                        <p>Track your translation history, AI accuracy metrics, and usage statistics with a comprehensive dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-label">How It Works</span>
+                    <h2 class="section-title">Simple Three-Step <span class="text-gradient">Process</span></h2>
+                </div>
+                <div class="features-grid">
+                    <div class="card feature-card animate-on-scroll" style="text-align:center;">
+                        <div class="feature-icon" style="margin:0 auto var(--space-lg);background:var(--gradient-primary);border:none;color:white;font-size:1.5rem;font-weight:700;">1</div>
+                        <h3>Enable Camera</h3>
+                        <p>Open the Live Translator and allow camera access. Position your hand clearly in the frame.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll" style="text-align:center;">
+                        <div class="feature-icon" style="margin:0 auto var(--space-lg);background:var(--gradient-warm);border:none;color:white;font-size:1.5rem;font-weight:700;">2</div>
+                        <h3>Make Signs</h3>
+                        <p>Perform ISL signs in front of the camera. Our AI detects 21 hand landmarks in real-time.</p>
+                    </div>
+                    <div class="card feature-card animate-on-scroll" style="text-align:center;">
+                        <div class="feature-icon" style="margin:0 auto var(--space-lg);background:var(--gradient-cool);border:none;color:white;font-size:1.5rem;font-weight:700;">3</div>
+                        <h3>Get Translation</h3>
+                        <p>See the detected sign, confidence score, and formed sentence. Optionally hear the speech output.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section" style="text-align:center;">
+            <div class="container animate-on-scroll">
+                <div class="card" style="padding:var(--space-3xl);background:var(--gradient-hero);border:1px solid var(--border-active);">
+                    <h2 class="section-title" style="margin-bottom:var(--space-md);">Ready to Break Communication Barriers?</h2>
+                    <p class="section-subtitle" style="margin-bottom:var(--space-xl);">Join thousands of users who are already using Vision Sign to communicate effectively.</p>
+                    <button class="btn btn-primary btn-lg" onclick="navigateTo('register')">
+                        Get Started Free →
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: ABOUT
+         ============================================================ -->
+    <div class="page" id="page-about">
+        <section class="section" style="padding-top:120px;">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-label">About Us</span>
+                    <h1 class="section-title">Our Mission: <span class="text-gradient">Inclusive Communication</span></h1>
+                    <p class="section-subtitle">Vision Sign is an AI-powered platform dedicated to breaking communication barriers between deaf/mute and hearing communities using cutting-edge technology.</p>
+                </div>
+
+                <div class="features-grid" style="margin-bottom:var(--space-3xl);">
+                    <div class="card animate-on-scroll" style="padding:var(--space-2xl);">
+                        <h3 style="margin-bottom:var(--space-md);font-family:var(--font-display);">🎯 The Problem</h3>
+                        <p style="color:var(--text-secondary);line-height:1.8;">Over 63 million people in India are deaf or hearing-impaired. Most of them struggle to communicate with the hearing world due to a severe shortage of sign language interpreters — approximately 1 interpreter per 10,000 deaf individuals.</p>
+                    </div>
+                    <div class="card animate-on-scroll" style="padding:var(--space-2xl);">
+                        <h3 style="margin-bottom:var(--space-md);font-family:var(--font-display);">💡 Our Solution</h3>
+                        <p style="color:var(--text-secondary);line-height:1.8;">Vision Sign uses AI and computer vision to provide real-time sign language translation, removing the dependency on human interpreters and enabling instant communication through any device with a camera.</p>
+                    </div>
+                </div>
+
+                <div class="section-header animate-on-scroll">
+                    <span class="section-label">Technology</span>
+                    <h2 class="section-title">How Our <span class="text-gradient">AI Works</span></h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="card timeline-item animate-on-scroll">
+                        <h3>📷 Hand Detection</h3>
+                        <p style="color:var(--text-secondary);margin-top:var(--space-sm);">MediaPipe detects and tracks the hand in real-time, extracting 21 key landmarks including finger tips, joints, and palm coordinates.</p>
+                    </div>
+                    <div class="card timeline-item animate-on-scroll">
+                        <h3>🧮 Feature Extraction</h3>
+                        <p style="color:var(--text-secondary);margin-top:var(--space-sm);">Our AI calculates geometric features — finger states, angles, distances, and hand openness — to create a comprehensive gesture fingerprint.</p>
+                    </div>
+                    <div class="card timeline-item animate-on-scroll">
+                        <h3>🧠 Sign Classification</h3>
+                        <p style="color:var(--text-secondary);margin-top:var(--space-sm);">The trained model classifies the gesture against the ISL dictionary of 26 alphabets and 20+ common words, providing confidence scores.</p>
+                    </div>
+                    <div class="card timeline-item animate-on-scroll">
+                        <h3>📝 Sentence Formation</h3>
+                        <p style="color:var(--text-secondary);margin-top:var(--space-sm);">Detected signs are accumulated and processed with basic NLP to form grammatically correct sentences automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: LIVE TRANSLATOR (Combined)
+         ============================================================ -->
+    <div class="page" id="page-translator">
+        <section class="section" style="padding-top:100px;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Live Translation</span>
+                    <h1 class="section-title">Real-Time <span class="text-gradient">Sign Language Translator</span></h1>
+                    <p class="section-subtitle">Enable your camera and start signing. Our AI will detect and translate in real-time.</p>
+                </div>
+
+                <div class="translator-container">
+                    <!-- Camera Panel -->
+                    <div class="camera-panel">
+                        <div class="camera-header">
+                            <h3><span class="live-indicator" id="liveIndicator"></span> Camera Feed</h3>
+                            <span id="fpsDisplay" style="font-size:0.8rem;color:var(--text-muted);">0 FPS</span>
+                        </div>
+                        <div class="camera-feed" id="cameraFeed">
+                            <video id="cameraVideo" autoplay playsinline></video>
+                            <canvas id="overlayCanvas"></canvas>
+                            <div class="camera-placeholder" id="cameraPlaceholder">
+                                <div class="icon">📷</div>
+                                <p>Click "Start Camera" to begin</p>
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="btn btn-primary" id="startCameraBtn" onclick="toggleCamera()">
+                                🎥 Start Camera
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetSentence()">
+                                🔄 Clear
+                            </button>
+                            <button class="btn btn-secondary" id="speakBtn" onclick="speakSentence()" disabled>
+                                🔊 Speak
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Panel -->
+                    <div class="output-panel">
+                        <!-- Current Prediction -->
+                        <div class="card prediction-display">
+                            <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:var(--space-sm);">Detected Sign</p>
+                            <div class="prediction-sign" id="predictionSign">—</div>
+                            <div class="confidence-bar">
+                                <div class="confidence-bar-label">
+                                    <span>Confidence</span>
+                                    <span id="confidenceValue">0%</span>
+                                </div>
+                                <div class="confidence-bar-track">
+                                    <div class="confidence-bar-fill" id="confidenceFill" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formed Sentence -->
+                        <div class="card sentence-display">
+                            <h3>📝 Formed Sentence</h3>
+                            <p class="sentence-text" id="sentenceText">Start signing to form a sentence...</p>
+                        </div>
+
+                        <!-- Finger States -->
+                        <div class="card" style="padding:var(--space-lg);">
+                            <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-md);">🖐️ Finger States</h3>
+                            <div id="fingerStates" style="display:flex;gap:var(--space-md);justify-content:center;font-size:1.5rem;">
+                                <span title="Thumb">👎</span>
+                                <span title="Index">👎</span>
+                                <span title="Middle">👎</span>
+                                <span title="Ring">👎</span>
+                                <span title="Pinky">👎</span>
+                            </div>
+                        </div>
+
+                        <!-- Detection Log -->
+                        <div class="card" style="padding:var(--space-lg);max-height:200px;overflow-y:auto;">
+                            <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-md);">📋 Detection Log</h3>
+                            <div id="detectionLog" style="font-size:0.85rem;color:var(--text-secondary);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: SIGN TO TEXT
+         ============================================================ -->
+    <div class="page" id="page-sign-to-text">
+        <section class="section" style="padding-top:100px;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Sign → Text</span>
+                    <h1 class="section-title">Convert <span class="text-gradient">Signs to Text</span></h1>
+                    <p class="section-subtitle">Show sign language gestures to the camera and see them converted to text in real-time.</p>
+                </div>
+
+                <div class="translator-container">
+                    <div class="camera-panel">
+                        <div class="camera-header">
+                            <h3><span class="live-indicator" id="liveIndicator2"></span> Sign Input</h3>
+                        </div>
+                        <div class="camera-feed" id="cameraFeed2">
+                            <video id="cameraVideo2" autoplay playsinline></video>
+                            <canvas id="overlayCanvas2"></canvas>
+                            <div class="camera-placeholder" id="cameraPlaceholder2">
+                                <div class="icon">✋</div>
+                                <p>Click below to start sign detection</p>
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="btn btn-primary" id="startCamera2Btn" onclick="toggleCamera2()">
+                                🎥 Start Detection
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="card" style="padding:var(--space-2xl);">
+                            <h3 style="font-family:var(--font-display);margin-bottom:var(--space-lg);">📝 Detected Text Output</h3>
+                            <div id="signToTextOutput" style="min-height:200px;font-size:1.3rem;line-height:2;color:var(--text-primary);padding:var(--space-lg);background:var(--bg-input);border-radius:var(--radius-md);">
+                                <span style="color:var(--text-muted);">Waiting for signs...</span>
+                            </div>
+                            <div style="margin-top:var(--space-lg);display:flex;gap:var(--space-sm);">
+                                <button class="btn btn-secondary btn-sm" onclick="copySignText()">📋 Copy</button>
+                                <button class="btn btn-secondary btn-sm" onclick="speakSignText()">🔊 Speak</button>
+                                <button class="btn btn-secondary btn-sm" onclick="clearSignText()">🗑️ Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding:var(--space-xl);">
+                            <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:var(--space-md);">ℹ️ Supported Signs</h3>
+                            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
+                                <strong>Alphabets:</strong> A–Z (ISL finger spelling)<br>
+                                <strong>Words:</strong> Hello, Thank You, Please, Sorry, Yes, No, Help, Love, Good, Bad, Water, Food, and more.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: TEXT TO SIGN
+         ============================================================ -->
+    <div class="page" id="page-text-to-sign">
+        <section class="section" style="padding-top:100px;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Text → Sign</span>
+                    <h1 class="section-title">Convert <span class="text-gradient">Text to Sign Language</span></h1>
+                    <p class="section-subtitle">Type text or use speech input to see the corresponding sign language gestures animated in 3D.</p>
+                </div>
+
+                <div class="translator-container">
+                    <!-- Input Panel -->
+                    <div>
+                        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-lg);">
+                            <h3 style="font-family:var(--font-display);margin-bottom:var(--space-lg);">⌨️ Type or Speak</h3>
+                            <div class="text-sign-input" style="margin-bottom:var(--space-md);">
+                                <input type="text" class="form-input" id="textToSignInput" placeholder="Type a word or sentence..." onkeypress="if(event.key==='Enter')convertTextToSign()">
+                                <button class="btn btn-primary" onclick="convertTextToSign()">Translate</button>
+                            </div>
+                            <div style="display:flex;gap:var(--space-sm);">
+                                <button class="btn btn-secondary btn-sm" onclick="startSpeechToText()">🎤 Voice Input</button>
+                                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('textToSignInput').value='Hello';convertTextToSign()">Try "Hello"</button>
+                                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('textToSignInput').value='Thank You';convertTextToSign()">Try "Thank You"</button>
+                            </div>
+                        </div>
+
+                        <!-- Sign Sequence Output -->
+                        <div class="card" style="padding:var(--space-xl);">
+                            <h3 style="font-family:var(--font-display);margin-bottom:var(--space-lg);">📋 Sign Sequence</h3>
+                            <div id="signSequenceDisplay" style="display:flex;flex-wrap:wrap;gap:var(--space-sm);min-height:60px;">
+                                <span style="color:var(--text-muted);font-size:0.9rem;">Enter text to see the sign sequence...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Avatar Panel -->
+                    <div>
+                        <div class="avatar-container" id="avatarContainer">
+                            <canvas id="avatarCanvas" class="avatar-canvas"></canvas>
+                        </div>
+                        <div style="text-align:center;margin-top:var(--space-md);">
+                            <p id="currentSignLabel" style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;" class="text-gradient">—</p>
+                            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:var(--space-xs);">Current Sign</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: DASHBOARD
+         ============================================================ -->
+    <div class="page" id="page-dashboard">
+        <section class="section" style="padding-top:100px;">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2xl);">
+                    <div>
+                        <h1 class="section-title" style="margin-bottom:var(--space-xs);">Welcome back, <span class="text-gradient" id="dashboardUserName">User</span></h1>
+                        <p style="color:var(--text-muted);">Here's your translation activity overview.</p>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="navigateTo('settings')">⚙️ Settings</button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="dashboard-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon purple">📊</div>
+                        <div class="stat-info">
+                            <h4>Total Translations</h4>
+                            <div class="stat-value" id="statTotal">0</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon teal">📅</div>
+                        <div class="stat-info">
+                            <h4>Today's Translations</h4>
+                            <div class="stat-value" id="statToday">0</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon pink">🎯</div>
+                        <div class="stat-info">
+                            <h4>Avg. Confidence</h4>
+                            <div class="stat-value" id="statConfidence">0%</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon orange">⭐</div>
+                        <div class="stat-info">
+                            <h4>Current Plan</h4>
+                            <div class="stat-value" id="statPlan">Free</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="card" style="padding:0;overflow:hidden;">
+                    <div style="padding:var(--space-xl);border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
+                        <h3 style="font-family:var(--font-display);">📜 Recent History</h3>
+                        <button class="btn btn-ghost btn-sm" onclick="clearHistory()">Clear All</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Input</th>
+                                    <th>Output</th>
+                                    <th>Type</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;color:var(--text-muted);padding:var(--space-2xl);">No history yet. Start translating to see your activity.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: LOGIN
+         ============================================================ -->
+    <div class="page" id="page-login">
+        <section class="auth-page">
+            <div class="card auth-card">
+                <div class="auth-header">
+                    <div class="nav-logo-icon" style="width:56px;height:56px;font-size:1.5rem;margin:0 auto var(--space-lg);">🤟</div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue to Vision Sign</p>
+                </div>
+
+                <div class="oauth-buttons">
+                    <button class="btn-oauth" onclick="loginWithGoogle()">
+                        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Continue with Google
+                    </button>
+                    <button class="btn-oauth" onclick="loginWithGithub()">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        Continue with GitHub
+                    </button>
+                </div>
+
+                <div class="auth-divider"><span>or sign in with email</span></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email</label>
+                        <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" onclick="navigateTo('register')">Create one</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: REGISTER
+         ============================================================ -->
+    <div class="page" id="page-register">
+        <section class="auth-page">
+            <div class="card auth-card">
+                <div class="auth-header">
+                    <div class="nav-logo-icon" style="width:56px;height:56px;font-size:1.5rem;margin:0 auto var(--space-lg);">🤟</div>
+                    <h2>Create Account</h2>
+                    <p>Join Vision Sign and start communicating</p>
+                </div>
+
+                <div class="oauth-buttons">
+                    <button class="btn-oauth" onclick="loginWithGoogle()">
+                        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Sign up with Google
+                    </button>
+                    <button class="btn-oauth" onclick="loginWithGithub()">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        Sign up with GitHub
+                    </button>
+                </div>
+
+                <div class="auth-divider"><span>or register with email</span></div>
+
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="regName">Full Name</label>
+                        <input type="text" class="form-input" id="regName" placeholder="Your full name" required minlength="2">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regEmail">Email</label>
+                        <input type="email" class="form-input" id="regEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regPassword">Password</label>
+                        <input type="password" class="form-input" id="regPassword" placeholder="Minimum 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="#" onclick="navigateTo('login')">Sign in</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: PRICING
+         ============================================================ -->
+    <div class="page" id="page-pricing">
+        <section class="section" style="padding-top:120px;">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-label">Pricing</span>
+                    <h1 class="section-title">Choose Your <span class="text-gradient">Plan</span></h1>
+                    <p class="section-subtitle">Start free, upgrade when you need more. Special pricing for NGOs and government organizations.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Free Plan -->
+                    <div class="card pricing-card animate-on-scroll">
+                        <div class="pricing-name">Free Plan</div>
+                        <div class="pricing-price"><span class="currency">₹</span>0</div>
+                        <div class="pricing-period">Forever free</div>
+                        <ul class="pricing-features">
+                            <li>50 daily translations</li>
+                            <li>Basic AI model</li>
+                            <li>Sign → Text only</li>
+                            <li>Community support</li>
+                            <li>Basic dashboard</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width:100%;" onclick="subscribe('free')">Current Plan</button>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="card pricing-card featured animate-on-scroll">
+                        <div class="pricing-name">Premium Plan</div>
+                        <div class="pricing-price"><span class="currency">₹</span>99</div>
+                        <div class="pricing-period">per month</div>
+                        <ul class="pricing-features">
+                            <li>Unlimited translations</li>
+                            <li>Advanced AI model</li>
+                            <li>Two-way translation</li>
+                            <li>Speech synthesis</li>
+                            <li>Full history & analytics</li>
+                            <li>Priority support</li>
+                            <li>3D avatar access</li>
+                        </ul>
+                        <button class="btn btn-primary" style="width:100%;" onclick="subscribe('premium')">Upgrade Now →</button>
+                    </div>
+
+                    <!-- NGO Plan -->
+                    <div class="card pricing-card animate-on-scroll">
+                        <div class="pricing-name">NGO / Govt Special</div>
+                        <div class="pricing-price"><span class="currency">< ₹</span>500</div>
+                        <div class="pricing-period">per year</div>
+                        <ul class="pricing-features">
+                            <li>All Premium features</li>
+                            <li>Subsidized pricing</li>
+                            <li>Bulk user accounts</li>
+                            <li>Dedicated support</li>
+                            <li>Custom integrations</li>
+                            <li>Training & onboarding</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width:100%;" onclick="subscribe('ngo_special')">Contact Us →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: CONTACT
+         ============================================================ -->
+    <div class="page" id="page-contact">
+        <section class="section" style="padding-top:120px;">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <span class="section-label">Contact</span>
+                    <h1 class="section-title">Get In <span class="text-gradient">Touch</span></h1>
+                    <p class="section-subtitle">Have questions, feedback, or want to partner with us? We'd love to hear from you.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Info -->
+                    <div class="animate-on-scroll">
+                        <h3 style="font-family:var(--font-display);margin-bottom:var(--space-xl);">Let's Connect</h3>
+                        <div class="contact-info-list">
+                            <div class="contact-item">
+                                <div class="contact-item-icon">📧</div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>hello@visionsign.ai</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">📍</div>
+                                <div>
+                                    <h4>Location</h4>
+                                    <p>Bengaluru, Karnataka, India</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">📞</div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+91 98765 43210</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon">🕐</div>
+                                <div>
+                                    <h4>Response Time</h4>
+                                    <p>Within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="card animate-on-scroll" style="padding:var(--space-2xl);">
+                        <h3 style="font-family:var(--font-display);margin-bottom:var(--space-xl);">Send a Message</h3>
+                        <form id="contactForm" onsubmit="handleContact(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="contactName">Name</label>
+                                <input type="text" class="form-input" id="contactName" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactEmail">Email</label>
+                                <input type="email" class="form-input" id="contactEmail" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactSubject">Subject</label>
+                                <input type="text" class="form-input" id="contactSubject" placeholder="How can we help?">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactMessage">Message</label>
+                                <textarea class="form-input" id="contactMessage" placeholder="Tell us more..." required minlength="10"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message →</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         PAGE: SETTINGS
+         ============================================================ -->
+    <div class="page" id="page-settings">
+        <section class="section" style="padding-top:100px;">
+            <div class="container">
+                <h1 class="section-title" style="margin-bottom:var(--space-2xl);">⚙️ Settings</h1>
+
+                <div class="settings-grid">
+                    <div class="card" style="padding:var(--space-md);">
+                        <ul class="settings-nav">
+                            <li class="active" onclick="showSettingsTab('general')">🎨 Appearance</li>
+                            <li onclick="showSettingsTab('account')">👤 Account</li>
+                            <li onclick="showSettingsTab('ai')">🧠 AI Settings</li>
+                            <li onclick="showSettingsTab('privacy')">🔒 Privacy</li>
+                        </ul>
+                    </div>
+
+                    <div class="card settings-section" id="settingsContent">
+                        <h3>🎨 Appearance</h3>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Dark Mode</h4>
+                                <p>Toggle between dark and light themes</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="settingDarkMode" checked onchange="toggleTheme()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Language</h4>
+                                <p>Set your preferred interface language</p>
+                            </div>
+                            <select class="form-input" style="width:auto;">
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Animations</h4>
+                                <p>Enable smooth animations and transitions</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Auto-speak Predictions</h4>
+                                <p>Automatically speak detected signs aloud</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="settingAutoSpeak">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row" style="border-bottom:none;">
+                            <div class="setting-info">
+                                <h4>Camera Resolution</h4>
+                                <p>Higher resolution may improve accuracy but reduce FPS</p>
+                            </div>
+                            <select class="form-input" id="settingCameraRes" style="width:auto;">
+                                <option value="480">480p</option>
+                                <option value="720" selected>720p</option>
+                                <option value="1080">1080p</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="footer" id="mainFooter">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom:var(--space-sm);">
+                    <div class="nav-logo-icon">🤟</div>
+                    <span>Vision<span class="text-gradient"> Sign</span></span>
+                </div>
+                <p>Breaking communication barriers between deaf and hearing communities using AI-powered sign language translation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Product</h4>
+                <a href="#" onclick="navigateTo('translator')">Live Translator</a>
+                <a href="#" onclick="navigateTo('sign-to-text')">Sign → Text</a>
+                <a href="#" onclick="navigateTo('text-to-sign')">Text → Sign</a>
+                <a href="#" onclick="navigateTo('pricing')">Pricing</a>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <a href="#" onclick="navigateTo('about')">About</a>
+                <a href="#" onclick="navigateTo('contact')">Contact</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <a href="#">Documentation</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Vision Sign. All rights reserved. Built with ❤️ for accessibility.</p>
+            <div class="footer-social">
+                <a href="#" title="Twitter">𝕏</a>
+                <a href="#" title="GitHub">⌨</a>
+                <a href="#" title="LinkedIn">in</a>
+                <a href="#" title="YouTube">▶</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         Scripts
+         ============================================================ -->
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+
+    <!-- Three.js for 3D Avatar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Main Application -->
+    <script src="js/app.js"></script>
+</body>
+</html>
